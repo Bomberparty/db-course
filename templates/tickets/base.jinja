@@ -25,7 +25,10 @@
             <div class="d-flex">
                 {% if user.is_authenticated %}
                     <span class="navbar-text me-3">Привет, {{ user.get_full_name }}</span>
-                    <a class="btn btn-outline-light" href="{% url 'logout' %}">Выйти</a>
+                    <form action="{% url 'logout' %}" method="post">
+                        {% csrf_token %}
+                        <button class="btn btn-outline-light" type="submit">Выйти</a>
+                    </form>
                 {% else %}
                     <a class="btn btn-outline-light me-2" href="{% url 'login' %}">Войти</a>
                     <a class="btn btn-light" href="{% url 'signup' %}">Регистрация</a>
