@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}Список рейсов{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Ближайшие рейсы</h1>
+
+<div class="row">
+    {% for flight in flights %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title">{{ flight.departure_airport }} → {{ flight.arrival_airport }}</h5>
+                <p class="card-text">
+                    Вылет: {{ flight.departure_time|date:"d M Y H:i" }}<br>
+                    Прибытие: {{ flight.arrival_time|date:"d M Y H:i" }}<br>
+                    Статус: {{ flight.get_status_display }}<br>
+                    Цена: {{ flight.base_price }} руб.
+                </p>
+                <a href="{% url 'tickets:purchase' flight.id %}" 
+                   class="btn btn-primary {% if flight.status != 'scheduled' %}disabled{% endif %}">
+                    Купить билет
+                </a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <div class="alert alert-info">Нет доступных рейсов</div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
