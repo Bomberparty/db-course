@@ -17,7 +17,7 @@
                     Статус: {{ flight.get_status_display }}<br>
                     Цена: {{ flight.base_price }} руб.
                 </p>
-                <a href="{% url 'tickets:purchase' flight.id %}" 
+                <a href="{% url 'purchase' flight.id %}" 
                    class="btn btn-primary {% if flight.status != 'scheduled' %}disabled{% endif %}">
                     Купить билет
                 </a>
