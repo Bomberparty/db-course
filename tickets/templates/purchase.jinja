@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Покупка билета{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-6 offset-md-3">
+        <h2 class="mb-4">Покупка билета</h2>
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">{{ flight.departure_airport }} → {{ flight.arrival_airport }}</h5>
+                <p class="card-text">
+                    Вылет: {{ flight.departure_time|date:"d M Y H:i" }}<br>
+                    Самолет: {{ flight.aircraft.model.name }} ({{ flight.aircraft.registration_number }})
+                </p>
+            </div>
+        </div>
+
+        <form method="post">
+            {% csrf_token %}
+            <div class="mb-3">
+                <label for="id_seat_number" class="form-label">Номер места</label>
+                {{ form.seat_number }}
+                <div class="form-text">Доступно мест: {{ flight.aircraft.model.passenger_capacity }}</div>
+            </div>
+            <button type="submit" class="btn btn-primary">Подтвердить покупку</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
