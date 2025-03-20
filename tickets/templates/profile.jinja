@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Личный кабинет{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Личный кабинет</h1>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ user_profile.get_full_name }}</h5>
+                <p class="card-text">
+                    Роль: {{ user_profile.get_role_display }}<br>
+                    Email: {{ user_profile.email }}<br>
+                    Телефон: {{ user_profile.phone }}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <h3>Ваши билеты</h3>
+        {% for ticket in user_profile.tickets.all %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Рейс {{ ticket.flight }}</h5>
+                <p class="card-text">
+                    Статус: {{ ticket.get_status_display }}<br>
+                    Место: {{ ticket.seat_number }}<br>
+                    Дата покупки: {{ ticket.created_at|date:"d M Y H:i" }}
+                </p>
+            </div>
+        </div>
+        {% empty %}
+        <div class="alert alert-info">У вас пока нет купленных билетов</div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
