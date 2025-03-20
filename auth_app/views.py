@@ -1,4 +1,3 @@
-# auth_app/views.py
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import reverse_lazy
 from django.views.generic import CreateView
