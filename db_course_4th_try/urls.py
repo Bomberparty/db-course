@@ -21,4 +21,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('planes/', include('plane_mng.urls')),
     path('auth/', include('auth_app.urls')),
+    path('', include('tickets.urls')),
 ]
