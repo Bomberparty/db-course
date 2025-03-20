@@ -27,6 +27,11 @@ class TicketPurchaseView(LoginRequiredMixin, CreateView):
         context['flight'] = Flight.objects.get(pk=self.kwargs['flight_id'])
         return context
 
+    def get_form_kwargs(self):
+        kwargs = super().get_form_kwargs()
+        kwargs['flight'] = Flight.objects.get(pk=self.kwargs['flight_id'])
+        return kwargs
+    
     def form_valid(self, form):
         form.instance.user = self.request.user
         form.instance.flight = Flight.objects.get(pk=self.kwargs['flight_id'])
