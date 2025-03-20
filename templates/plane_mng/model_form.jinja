@@ -1,7 +1,7 @@
-{% extends "base.jinja" %}
+{% extends "plane_mng/base.jinja" %}
 
 {% block content %}
-<h1>Добавить аэропорт</h1>
+<h1>Добавить модель воздушного судна</h1>
 <form method="post">
   {% csrf_token %}
   {{ form.as_p }}
