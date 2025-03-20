@@ -4,7 +4,7 @@ from django.views.generic import CreateView
 from .forms import CustomUserCreationForm
 
 class CustomLoginView(LoginView):
-    template_name = 'auth_app/login.html'
+    template_name = 'auth_app/login.jinja'
     redirect_authenticated_user = True
 
 class CustomLogoutView(LogoutView):
@@ -13,4 +13,4 @@ class CustomLogoutView(LogoutView):
 class SignUpView(CreateView):
     form_class = CustomUserCreationForm
     success_url = reverse_lazy('login')
-    template_name = 'auth_app/signup.html'
+    template_name = 'auth_app/signup.jinja'
