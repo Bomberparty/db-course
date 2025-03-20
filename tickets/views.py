@@ -2,7 +2,6 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from django.views.generic import ListView, CreateView, DetailView
 from django.urls import reverse_lazy
 from .models import Flight, Ticket
-from plane_mng.models import Airport
 from auth_app.models import CustomUser
 
 class FlightListView(ListView):
