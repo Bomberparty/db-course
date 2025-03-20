@@ -7,7 +7,7 @@ from auth_app.models import CustomUser
 
 class FlightListView(ListView):
     model = Flight
-    template_name = 'flight_list.jinja'
+    template_name = 'tickets/flight_list.jinja'
     context_object_name = 'flights'
     paginate_by = 10
 
@@ -19,7 +19,7 @@ class FlightListView(ListView):
 class TicketPurchaseView(LoginRequiredMixin, CreateView):
     model = Ticket
     fields = ['seat_number']
-    template_name = 'purchase.jinja'
+    template_name = 'tickets/purchase.jinja'
     success_url = reverse_lazy('tickets:profile')
 
     def get_context_data(self, **kwargs):
@@ -39,7 +39,7 @@ class TicketPurchaseView(LoginRequiredMixin, CreateView):
 
 class ProfileView(LoginRequiredMixin, DetailView):
     model = CustomUser
-    template_name = 'profile.jinja'
+    template_name = 'tickets/profile.jinja'
     context_object_name = 'user_profile'
 
     def get_object(self):
