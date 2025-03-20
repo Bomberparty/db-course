@@ -27,10 +27,8 @@ DEBUG = True
 
 ALLOWED_HOSTS = []
 
-
 # Application definition
 
-AUTH_USER_MODEL = 'auth_app.CustomUser'
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -41,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'plane_mng',
     'auth_app',
+    'tickets'
 ]
 
 MIDDLEWARE = [
@@ -125,3 +124,8 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+LOGIN_URL = 'auth_app:login'
+LOGIN_REDIRECT_URL = 'tickets:profile'
+LOGOUT_REDIRECT_URL = 'tickets:home'
+AUTH_USER_MODEL = 'auth_app.CustomUser'
