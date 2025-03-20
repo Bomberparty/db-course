@@ -1,0 +1,34 @@
+{% extends "base.jinja" %}
+
+{% block content %}
+<h1>Список воздушных судов</h1>
+<a href="{% url 'aircraft_create' %}" class="btn btn-primary">Добавить ВС</a>
+<a href="{% url 'airport_create' %}" class="btn btn-secondary">Добавить аэропорт</a>
+<a href="{% url 'model_create' %}" class="btn btn-secondary">Добавить модель</a>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Рег. номер</th>
+      <th>Модель</th>
+      <th>Местоположение</th>
+      <th>Статус</th>
+      <th>Действия</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for aircraft in aircrafts %}
+    <tr>
+      <td>{{ aircraft.registration_number }}</td>
+      <td>{{ aircraft.model.name }}</td>
+      <td>{{ aircraft.current_location|default_if_none:"—" }}</td>
+      <td>{{ aircraft.get_status_display }}</td>
+      <td>
+        <a href="{% url 'aircraft_update' aircraft.registration_number %}">✏️</a>
+        <a href="{% url 'aircraft_delete' aircraft.registration_number %}">🗑️</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
