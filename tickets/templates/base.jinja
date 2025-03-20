@@ -11,16 +11,14 @@
         <a class="navbar-brand" href="{% url 'tickets:home' %}">Авиакомпания</a>
         <div class="collapse navbar-collapse">
             <ul class="navbar-nav me-auto">
-                {% if user.is_authenticated %}
-                    {% if user.role == 'manager' or user.role == 'admin' %}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{% url 'planes:aircraft_list' %}">Управление флотом</a>
-                        </li>
-                    {% endif %}
+                {% if user.role == 'manager' or user.role == 'admin' %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'tickets:profile' %}">Личный кабинет</a>
+                        <a class="nav-link" href="{% url 'planes:aircraft_list' %}">Управление флотом</a>
                     </li>
                 {% endif %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'tickets:profile' %}">Личный кабинет</a>
+                </li>
             </ul>
             <div class="d-flex">
                 {% if user.is_authenticated %}
