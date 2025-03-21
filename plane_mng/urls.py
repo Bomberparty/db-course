@@ -1,6 +1,8 @@
-# planes/urls.py
 from django.urls import path
+from django.views.defaults import permission_denied
 from . import views
+
+handler403 = permission_denied
 
 # app_name = 'planes'
 urlpatterns = [
