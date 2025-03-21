@@ -19,3 +19,11 @@ class CustomUser(AbstractUser):
     
     def __str__(self):
         return f"{self.get_full_name()} ({self.username})"
+
+    @property
+    def is_manager(self):
+        return self.role == 'manager'
+
+    @property
+    def is_crew(self):
+        return self.role == 'crew'

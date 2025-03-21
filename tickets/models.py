@@ -69,7 +69,14 @@ class Flight(models.Model):
             raise ValidationError("Время прибытия должно быть позже времени вылета")
         
     def save(self, *args, **kwargs):
-        self.full_clean()
+        if self.pk:
+            original = Flight.objects.get(pk=self.pk)
+            if original.status != self.status:
+                FlightStatusLog.objects.create(
+                    flight=self,
+                    status=self.status,
+                    changed_by=self._request_user if hasattr(self, '_request_user') else None
+                )
         super().save(*args, **kwargs)
 
 class Ticket(models.Model):
