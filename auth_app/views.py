@@ -8,7 +8,7 @@ class CustomLoginView(LoginView):
     redirect_authenticated_user = True
 
 class CustomLogoutView(LogoutView):
-    next_page = reverse_lazy('home')
+    next_page = reverse_lazy('tickets:home')
 
 class SignUpView(CreateView):
     form_class = CustomUserCreationForm
