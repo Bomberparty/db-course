@@ -121,3 +121,59 @@ class Ticket(models.Model):
 
     def __str__(self):
         return f"Билет #{self.id} - {self.flight}"
+
+class CrewAssignment(models.Model):
+    flight = models.ForeignKey(
+        'tickets.Flight',
+        on_delete=models.CASCADE,
+        related_name='crew_assignments',
+        verbose_name='Рейс'
+    )
+    crew_member = models.ForeignKey(
+        'auth_app.CustomUser',
+        on_delete=models.CASCADE,
+        limit_choices_to={'role': 'crew'},
+        verbose_name='Член экипажа'
+    )
+    role = models.CharField(
+        max_length=100,
+        verbose_name='Роль в экипаже'
+    )
+
+    class Meta:
+        verbose_name = 'Назначение экипажа'
+        verbose_name_plural = 'Назначения экипажа'
+        constraints = [
+            models.UniqueConstraint(
+                fields=['flight', 'crew_member'],
+                name='unique_crew_assignment'
+            )
+        ]
+
+
+class FlightStatusLog(models.Model):
+    flight = models.ForeignKey(
+        'tickets.Flight',
+        on_delete=models.CASCADE,
+        related_name='status_logs',
+        verbose_name='Рейс'
+    )
+    status = models.CharField(
+        max_length=100,
+        verbose_name='Статус'
+    )
+    timestamp = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='Время изменения'
+    )
+    changed_by = models.ForeignKey(
+        'auth_app.CustomUser',
+        on_delete=models.SET_NULL,
+        null=True,
+        verbose_name='Кем изменено'
+    )
+
+    class Meta:
+        verbose_name = 'Лог статуса рейса'
+        verbose_name_plural = 'Логи статусов рейсов'
+        ordering = ['-timestamp']
