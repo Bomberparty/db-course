@@ -4,7 +4,8 @@ from . import views
 
 handler403 = permission_denied
 
-# app_name = 'planes'
+app_name = 'planes'
+
 urlpatterns = [
     # Aircraft
     path('', views.AircraftListView.as_view(), name='aircraft_list'),
@@ -19,4 +20,9 @@ urlpatterns = [
     # AircraftModel
     path('models/create/', views.AircraftModelCreateView.as_view(), name='model_create'),
     path('models/<int:pk>/delete/', views.AircraftModelDeleteView.as_view(), name='model_delete'),
+
+    # Crew
+    path('flights/', views.FlightManagementView.as_view(), name='flight_management'),
+    path('crew/schedule/', views.CrewScheduleView.as_view(), name='crew_schedule'),
+    path('assign-crew/', views.AssignCrewView.as_view(), name='assign_crew'),
 ]

@@ -2,7 +2,9 @@ from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from django.shortcuts import get_object_or_404
 from django.contrib.auth.mixins import LoginRequiredMixin
-from .models import Aircraft, Airport, AircraftModel
+from .models import Aircraft, Airport, AircraftModel, CrewAssignment
+from tickets.models import Flight
+from time import timezone
 from .mixins import AdminRequiredMixin
 
 # Aircraft CRUD
@@ -59,3 +61,28 @@ class AircraftModelDeleteView(LoginRequiredMixin, AdminRequiredMixin, DeleteView
     model = AircraftModel
     template_name = 'plane_mng/confirm_delete.jinja'
     success_url = reverse_lazy('aircraft_list')
+
+class FlightManagementView(LoginRequiredMixin, ListView):
+    template_name = 'plane_mng/flight_management.jinja'
+    context_object_name = 'flights'
+    
+    def get_queryset(self):
+        return Flight.objects.filter(
+            departure_time__gte=timezone.now()
+        ).order_by('departure_time')
+
+class CrewScheduleView(LoginRequiredMixin, ListView):
+    template_name = 'plane_mng/crew_schedule.jinja'
+    context_object_name = 'assignments'
+    
+    def get_queryset(self):
+        return CrewAssignment.objects.filter(
+            crew_member=self.request.user,
+            flight__departure_time__gte=timezone.now()
+        ).select_related('flight')
+
+class AssignCrewView(LoginRequiredMixin, AdminRequiredMixin, CreateView):
+    model = CrewAssignment
+    fields = ['flight', 'crew_member', 'role']
+    template_name = 'plane_mng/assign_crew.jinja'
+    success_url = reverse_lazy('flight_management')

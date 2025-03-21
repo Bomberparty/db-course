@@ -1,0 +1,30 @@
+{% extends "plane_mng/base.jinja" %}
+
+{% block content %}
+<h1>Управление рейсами</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Рейс</th>
+            <th>Статус</th>
+            <th>Вылет</th>
+            <th>Назначение экипажа</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for flight in flights %}
+        <tr>
+            <td>{{ flight }}</td>
+            <td>{{ flight.get_status_display }}</td>
+            <td>{{ flight.departure_time|date:"d M Y H:i" }}</td>
+            <td>
+                <a href="{% url 'assign_crew' %}?flight={{ flight.id }}" 
+                   class="btn btn-sm btn-outline-primary">
+                    Назначить экипаж
+                </a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "plane_mng/base.jinja" %}
+
+{% block content %}
+<h1>Мое расписание</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Рейс</th>
+            <th>Роль</th>
+            <th>Вылет</th>
+            <th>Статус</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for assignment in assignments %}
+        <tr>
+            <td>{{ assignment.flight }}</td>
+            <td>{{ assignment.role }}</td>
+            <td>{{ assignment.flight.departure_time|date:"d M Y H:i" }}</td>
+            <td>{{ assignment.flight.get_status_display }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4">Нет назначений</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
