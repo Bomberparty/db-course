@@ -2,7 +2,8 @@ from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from django.shortcuts import get_object_or_404
 from django.contrib.auth.mixins import LoginRequiredMixin
-from .models import Aircraft, Airport, AircraftModel, CrewAssignment
+from .models import Aircraft, Airport, AircraftModel
+from tickets.models import  CrewAssignment
 from tickets.models import Flight
 from time import timezone
 from .mixins import AdminRequiredMixin
