@@ -1,0 +1,44 @@
+{% extends "plane_mng/base.jinja" %}
+
+{% block content %}
+<h1>Назначение экипажа</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <form method="post">
+            {% csrf_token %}
+            
+            {% if form.errors %}
+            <div class="alert alert-danger">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        {{ error }}<br>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <div class="mb-3">
+                <label for="id_flight" class="form-label">Рейс</label>
+                {{ form.flight }}
+                <small class="form-text text-muted">Выберите рейс для назначения экипажа.</small>
+            </div>
+            
+            <div class="mb-3">
+                <label for="id_crew_member" class="form-label">Член экипажа</label>
+                {{ form.crew_member }}
+                <small class="form-text text-muted">Выберите сотрудника с ролью "Экипаж".</small>
+            </div>
+            
+            <div class="mb-3">
+                <label for="id_role" class="form-label">Роль</label>
+                {{ form.role }}
+                <small class="form-text text-muted">Укажите роль (например, Пилот, Бортпроводник).</small>
+            </div>
+            
+            <button type="submit" class="btn btn-success">Назначить</button>
+            <a href="{% url 'planes:flight_management' %}" class="btn btn-secondary">Отмена</a>
+        </form>
+    </div>
+</div>
+{% endblock %}
