@@ -5,22 +5,22 @@ from django.contrib.auth.mixins import LoginRequiredMixin
 from .models import Aircraft, Airport, AircraftModel
 from tickets.models import  CrewAssignment
 from tickets.models import Flight
-from time import timezone
-from .mixins import AdminRequiredMixin
+from django.utils import timezone
+from .mixins import ManagerRequiredMixin
 
 # Aircraft CRUD
-class AircraftListView(LoginRequiredMixin, AdminRequiredMixin, ListView):
+class AircraftListView(LoginRequiredMixin, ManagerRequiredMixin, ListView):
     model = Aircraft
     template_name = 'plane_mng/aircraft_list.jinja'
     context_object_name = 'aircrafts'
 
-class AircraftCreateView(LoginRequiredMixin, AdminRequiredMixin, CreateView):
+class AircraftCreateView(LoginRequiredMixin, ManagerRequiredMixin, CreateView):
     model = Aircraft
     template_name = 'plane_mng/aircraft_form.jinja'
     fields = ['registration_number', 'current_location', 'model', 'status']
     success_url = reverse_lazy('aircraft_list')
 
-class AircraftUpdateView(LoginRequiredMixin, AdminRequiredMixin, UpdateView):
+class AircraftUpdateView(LoginRequiredMixin, ManagerRequiredMixin, UpdateView):
     model = Aircraft
     template_name = 'plane_mng/aircraft_form.jinja'
     fields = ['current_location', 'model', 'status']
@@ -30,7 +30,7 @@ class AircraftUpdateView(LoginRequiredMixin, AdminRequiredMixin, UpdateView):
         registration_number = self.kwargs.get('registration_number')
         return get_object_or_404(Aircraft, registration_number=registration_number)
 
-class AircraftDeleteView(LoginRequiredMixin, AdminRequiredMixin, DeleteView):
+class AircraftDeleteView(LoginRequiredMixin, ManagerRequiredMixin, DeleteView):
     model = Aircraft
     template_name = 'plane_mng/aircraft_confirm_delete.jinja'
     success_url = reverse_lazy('aircraft_list')
@@ -40,30 +40,30 @@ class AircraftDeleteView(LoginRequiredMixin, AdminRequiredMixin, DeleteView):
         return get_object_or_404(Aircraft, registration_number=registration_number)
 
 # Airport CRUD
-class AirportCreateView(LoginRequiredMixin, AdminRequiredMixin, CreateView):
+class AirportCreateView(LoginRequiredMixin, ManagerRequiredMixin, CreateView):
     model = Airport
     template_name = 'plane_mng/airport_form.jinja'
     fields = ['code', 'city']
     success_url = reverse_lazy('aircraft_list')
 
-class AirportDeleteView(LoginRequiredMixin, AdminRequiredMixin, DeleteView):
+class AirportDeleteView(LoginRequiredMixin, ManagerRequiredMixin, DeleteView):
     model = Airport
     template_name = 'plane_mng/confirm_delete.jinja'
     success_url = reverse_lazy('aircraft_list')
 
 # AircraftModel CRUD
-class AircraftModelCreateView(LoginRequiredMixin, AdminRequiredMixin, CreateView):
+class AircraftModelCreateView(LoginRequiredMixin, ManagerRequiredMixin, CreateView):
     model = AircraftModel
     template_name = 'plane_mng/model_form.jinja'
     fields = ['name', 'type', 'passenger_capacity', 'cargo_capacity']
     success_url = reverse_lazy('aircraft_list')
 
-class AircraftModelDeleteView(LoginRequiredMixin, AdminRequiredMixin, DeleteView):
+class AircraftModelDeleteView(LoginRequiredMixin, ManagerRequiredMixin, DeleteView):
     model = AircraftModel
     template_name = 'plane_mng/confirm_delete.jinja'
     success_url = reverse_lazy('aircraft_list')
 
-class FlightManagementView(LoginRequiredMixin, ListView):
+class FlightManagementView(LoginRequiredMixin, ManagerRequiredMixin, ListView):
     template_name = 'plane_mng/flight_management.jinja'
     context_object_name = 'flights'
     
@@ -72,7 +72,7 @@ class FlightManagementView(LoginRequiredMixin, ListView):
             departure_time__gte=timezone.now()
         ).order_by('departure_time')
 
-class CrewScheduleView(LoginRequiredMixin, ListView):
+class CrewScheduleView(LoginRequiredMixin, ManagerRequiredMixin, ListView):
     template_name = 'plane_mng/crew_schedule.jinja'
     context_object_name = 'assignments'
     
@@ -82,7 +82,7 @@ class CrewScheduleView(LoginRequiredMixin, ListView):
             flight__departure_time__gte=timezone.now()
         ).select_related('flight')
 
-class AssignCrewView(LoginRequiredMixin, AdminRequiredMixin, CreateView):
+class AssignCrewView(LoginRequiredMixin, ManagerRequiredMixin, CreateView):
     model = CrewAssignment
     fields = ['flight', 'crew_member', 'role']
     template_name = 'plane_mng/assign_crew.jinja'

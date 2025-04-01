@@ -61,12 +61,22 @@ class Flight(models.Model):
     def __str__(self):
         return f"{self.departure_airport} -> {self.arrival_airport} [{self.departure_time:%Y-%m-%d %H:%M}]"
 
+    @property
     def available_seats(self):
         return self.aircraft.model.passenger_capacity - self.tickets.count()
 
     def clean(self):
-        if self.arrival_time <= self.departure_time:
-            raise ValidationError("Время прибытия должно быть позже времени вылета")
+        if self.departure_time >= self.arrival_time:
+            raise ValidationError("Время вылета должно быть раньше прибытия!")
+        if self.aircraft.status != 'parked':
+            raise ValidationError("Самолет недоступен для назначения!")
+        
+        if self.aircraft.current_location != self.departure_airport:
+            raise ValidationError(
+                f"Самолёт находится в {self.aircraft.current_location}, "
+                f"но рейс начинается в {self.departure_airport}. "
+                "Измените аэропорт вылета или переместите самолёт."
+            )
         
     def save(self, *args, **kwargs):
         if self.pk:

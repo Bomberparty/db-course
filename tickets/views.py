@@ -3,6 +3,7 @@ from django.views.generic import ListView, CreateView, DetailView
 from django.urls import reverse_lazy
 from .models import Flight, Ticket
 from auth_app.models import CustomUser
+from .forms import TicketForm  
 
 class FlightListView(ListView):
     model = Flight
@@ -15,26 +16,32 @@ class FlightListView(ListView):
             status='scheduled'
         ).order_by('departure_time')
 
+
 class TicketPurchaseView(LoginRequiredMixin, CreateView):
     model = Ticket
-    fields = ['seat_number']
+    form_class = TicketForm
     template_name = 'tickets/purchase.jinja'
     success_url = reverse_lazy('tickets:profile')
 
+    def setup(self, request, *args, **kwargs):
+        super().setup(request, *args, **kwargs)
+        self.flight = Flight.objects.get(pk=self.kwargs['flight_id'])
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
-        context['flight'] = Flight.objects.get(pk=self.kwargs['flight_id'])
+        context['flight'] = self.flight
         return context
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
-        kwargs['flight'] = Flight.objects.get(pk=self.kwargs['flight_id'])
+        kwargs['flight'] = self.flight
         return kwargs
     
     def form_valid(self, form):
         form.instance.user = self.request.user
-        form.instance.flight = Flight.objects.get(pk=self.kwargs['flight_id'])
+        form.instance.flight = self.flight
         return super().form_valid(form)
+
 
 class ProfileView(LoginRequiredMixin, DetailView):
     model = CustomUser

@@ -16,17 +16,17 @@
                     {% if user.is_authenticated %}
                     {% if user.role == 'manager' or user.role == 'admin' %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'aircraft_list' %}">Управление флотом</a>
+                        <a class="nav-link" href="{% url 'planes:aircraft_list' %}">Управление флотом</a>
                     </li>
                     {% endif %}
                     {% if user.is_manager %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'flight_management' %}">Управление рейсами</a>
+                        <a class="nav-link" href="{% url 'planes:flight_management' %}">Управление рейсами</a>
                     </li>
                     {% endif %}
                     {% if user.is_crew %}
                     <li class="nav-item">
-                        <a class="nav-link" href="{% url 'crew_schedule' %}">Мое расписание</a>
+                        <a class="nav-link" href="{% url 'planes:crew_schedule' %}">Мое расписание</a>
                     </li>
                     {% endif %}
                     <li class="nav-item">

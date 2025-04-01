@@ -21,10 +21,17 @@
             <div class="mb-3">
                 <label for="id_seat_number" class="form-label">Номер места</label>
                 {{ form.seat_number }}
+                
+                {% if flight.available_seats <= 5 %} 
+                <div class="alert alert-warning">
+                    Осталось всего {{ flight.available_seats }} мест!
+                </div>
+                {% else %}
                 <div class="form-text">Доступно мест: {{ flight.aircraft.model.passenger_capacity }}</div>
+                {% endif %}
             </div>
             <button type="submit" class="btn btn-primary">Подтвердить покупку</button>
         </form>
-    </div>
+</div>
 </div>
 {% endblock %}
