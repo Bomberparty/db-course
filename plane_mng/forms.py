@@ -1,6 +1,7 @@
 from django import forms
 from tickets.models import CrewAssignment
 from django.utils import timezone
+from tickets.models import Flight
 
 class CrewAssignmentForm(forms.ModelForm):
     class Meta:
