@@ -6,7 +6,7 @@ from .models import Aircraft, Airport, AircraftModel
 from tickets.models import  CrewAssignment
 from tickets.models import Flight
 from django.utils import timezone
-from .mixins import ManagerRequiredMixin
+from .mixins import ManagerRequiredMixin, CrewRequiredMixin
 from .forms import CrewAssignmentForm
 
 # Aircraft CRUD
@@ -73,7 +73,7 @@ class FlightManagementView(LoginRequiredMixin, ManagerRequiredMixin, ListView):
             departure_time__gte=timezone.now()
         ).order_by('departure_time')
 
-class CrewScheduleView(LoginRequiredMixin, ManagerRequiredMixin, ListView):
+class CrewScheduleView(LoginRequiredMixin, CrewRequiredMixin, ListView):
     template_name = 'plane_mng/crew_schedule.jinja'
     context_object_name = 'assignments'
     
