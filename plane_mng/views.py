@@ -7,6 +7,7 @@ from tickets.models import  CrewAssignment
 from tickets.models import Flight
 from django.utils import timezone
 from .mixins import ManagerRequiredMixin
+from .forms import CrewAssignmentForm
 
 # Aircraft CRUD
 class AircraftListView(LoginRequiredMixin, ManagerRequiredMixin, ListView):
@@ -84,6 +85,13 @@ class CrewScheduleView(LoginRequiredMixin, ManagerRequiredMixin, ListView):
 
 class AssignCrewView(LoginRequiredMixin, ManagerRequiredMixin, CreateView):
     model = CrewAssignment
-    fields = ['flight', 'crew_member', 'role']
+    form_class = CrewAssignmentForm
     template_name = 'plane_mng/assign_crew.jinja'
-    success_url = reverse_lazy('flight_management')
+    success_url = reverse_lazy('planes:flight_management')
+
+    def get_initial(self):
+        initial = super().get_initial()
+        flight_id = self.request.GET.get('flight')
+        if flight_id:
+            initial['flight'] = get_object_or_404(Flight, id=flight_id)
+        return initial
