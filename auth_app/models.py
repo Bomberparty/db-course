@@ -27,3 +27,7 @@ class CustomUser(AbstractUser):
     @property
     def is_crew(self):
         return self.role == 'crew'
+
+    @property
+    def is_admin(self):
+        return self.role == 'admin'
