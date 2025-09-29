@@ -6,6 +6,6 @@
   {% csrf_token %}
   {{ form.as_p }}
   <button type="submit" class="btn btn-success">Сохранить</button>
-  <a href="{% url 'planes:aircraft_list' %}" class="btn btn-secondary">Отмена</a>
+  <a href="{% url 'aircraft_list' %}" class="btn btn-secondary">Отмена</a>
 </form>
 {% endblock %}

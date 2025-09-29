@@ -2,9 +2,9 @@
 
 {% block content %}
 <h1>Список воздушных судов</h1>
-<a href="{% url 'planes:aircraft_create' %}" class="btn btn-primary">Добавить ВС</a>
-<a href="{% url 'planes:airport_create' %}" class="btn btn-secondary">Добавить аэропорт</a>
-<a href="{% url 'planes:model_create' %}" class="btn btn-secondary">Добавить модель</a>
+<a href="{% url 'aircraft_create' %}" class="btn btn-primary">Добавить ВС</a>
+<a href="{% url 'airport_create' %}" class="btn btn-secondary">Добавить аэропорт</a>
+<a href="{% url 'model_create' %}" class="btn btn-secondary">Добавить модель</a>
 
 <table class="table">
   <thead>
@@ -24,8 +24,8 @@
       <td>{{ aircraft.current_location|default_if_none:"—" }}</td>
       <td>{{ aircraft.get_status_display }}</td>
       <td>
-        <a href="{% url 'planes:aircraft_update' aircraft.registration_number %}">✏️</a>
-        <a href="{% url 'planes:aircraft_delete' aircraft.registration_number %}">🗑️</a>
+        <a href="{% url 'aircraft_update' aircraft.registration_number %}">✏️</a>
+        <a href="{% url 'aircraft_delete' aircraft.registration_number %}">🗑️</a>
       </td>
     </tr>
     {% endfor %}

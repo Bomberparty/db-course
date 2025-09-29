@@ -4,8 +4,6 @@ from . import views
 
 handler403 = permission_denied
 
-app_name = 'planes'
-
 urlpatterns = [
     # Aircraft
     path('', views.AircraftListView.as_view(), name='aircraft_list'),
