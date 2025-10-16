@@ -82,6 +82,14 @@ DATABASES = {
         'PASSWORD': 'fix0sh2in1l3k4',  # Ваш пароль
         'HOST': 'localhost',
         'PORT': '5432',
+    },
+    'planes_db': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'dbcourse_db',  # Имя базы данных
+        'USER': 'root',  # Ваш пользователь PostgreSQL
+        'PASSWORD': 'fix0sh2in1l3k4',  # Ваш пароль
+        'HOST': 'localhost',
+        'PORT': '5432',
     }
 }
 
