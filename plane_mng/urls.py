@@ -1,6 +1,7 @@
 from django.urls import path
 from django.views.defaults import permission_denied
 from . import views
+from .views import FlightCreateView, FlightUpdateView, FlightDeleteView
 
 handler403 = permission_denied
 
@@ -23,4 +24,8 @@ urlpatterns = [
     path('flights/', views.FlightManagementView.as_view(), name='flight_management'),
     path('crew/schedule/', views.CrewScheduleView.as_view(), name='crew_schedule'),
     path('assign-crew/', views.AssignCrewView.as_view(), name='assign_crew'),
+
+    path('flights/create/', FlightCreateView.as_view(), name='flight_create'),
+    path('flights/<int:pk>/edit/', FlightUpdateView.as_view(), name='flight_update'),
+    path('flights/<int:pk>/delete/', FlightDeleteView.as_view(), name='flight_delete'),
 ]

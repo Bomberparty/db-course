@@ -30,6 +30,11 @@
                             <a class="nav-link" href="{% url 'crew_schedule' %}">Мое расписание</a>
                         </li>
                     {% endif %}
+                    {% if user.is_admin %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'admin:index' %}">Админ-панель</a>
+                        </li>
+                    {% endif %}
                     <li class="nav-item">
                         <a class="nav-link" href="{% url 'tickets:profile' %}">Личный кабинет</a>
                     </li>

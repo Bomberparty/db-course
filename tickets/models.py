@@ -92,8 +92,9 @@ class Flight(models.Model):
 class Ticket(models.Model):
     TICKET_STATUS = [
         ('booked', 'Забронирован'),
-        ('paid', 'Оплачен'),
-        ('canceled', 'Отменен'),
+        ('confirmed', 'Подтвержден'),
+        ('cancelled', 'Отменен'),
+        ('used', 'Использован'),
     ]
     
     flight = models.ForeignKey(
@@ -128,6 +129,19 @@ class Ticket(models.Model):
                 name='unique_flight_seat'
             )
         ]
+
+    def cancel(self):
+        """Отмена билета - меняет статус на отменен"""
+        if self.status in ['booked', 'confirmed']:
+            self.status = 'cancelled'
+            self.save()
+            return True
+        return False
+
+    @property
+    def can_be_cancelled(self):
+        """Проверяет, можно ли отменить билет"""
+        return self.status in ['booked', 'confirmed']
 
     def __str__(self):
         return f"Билет #{self.id} - {self.flight}"

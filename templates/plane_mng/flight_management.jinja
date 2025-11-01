@@ -1,28 +1,52 @@
 {% extends "plane_mng/base.jinja" %}
 
 {% block content %}
-<h1>Управление рейсами</h1>
-<table class="table">
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Управление рейсами</h1>
+    <a href="{% url 'flight_create' %}" class="btn btn-primary">+ Создать рейс</a>
+</div>
+
+<table class="table table-striped">
     <thead>
         <tr>
             <th>Рейс</th>
             <th>Статус</th>
             <th>Вылет</th>
-            <th>Назначение экипажа</th>
+            <th>Воздушное судно</th>
+            <th>Действия</th>
         </tr>
     </thead>
     <tbody>
         {% for flight in flights %}
         <tr>
-            <td>{{ flight }}</td>
-            <td>{{ flight.get_status_display }}</td>
-            <td>{{ flight.departure_time|date:"d M Y H:i" }}</td>
+            <td>{{ flight.departure_airport }} → {{ flight.arrival_airport }}</td>
             <td>
-                <a href="{% url 'assign_crew' %}?flight={{ flight.id }}"
-                   class="btn btn-sm btn-outline-primary">
-                    Назначить экипаж
-                </a>
+                <span class="badge bg-{% if flight.status == 'scheduled' %}success{% elif flight.status == 'cancelled' %}danger{% else %}warning{% endif %}">
+                    {{ flight.get_status_display }}
+                </span>
             </td>
+            <td>{{ flight.departure_time|date:"d M Y H:i" }}</td>
+            <td>{{ flight.aircraft.registration_number }} ({{ flight.aircraft.model.name }})</td>
+            <td>
+                <div class="btn-group btn-group-sm">
+                    <a href="{% url 'assign_crew' %}?flight={{ flight.id }}"
+                       class="btn btn-outline-primary" title="Назначить экипаж">
+                        👥
+                    </a>
+                    <a href="{% url 'flight_update' flight.pk %}"
+                       class="btn btn-outline-secondary" title="Редактировать">
+                        ✏️
+                    </a>
+                    <a href="{% url 'flight_delete' flight.pk %}"
+                       class="btn btn-outline-danger" title="Удалить">
+                        🗑️
+                    </a>
+                </div>
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center">Нет созданных рейсов</td>
         </tr>
         {% endfor %}
     </tbody>

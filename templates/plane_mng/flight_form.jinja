@@ -1,0 +1,81 @@
+{% extends "plane_mng/base.jinja" %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Редактировать{% else %}Создать{% endif %} рейс</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.errors %}
+            <div class="alert alert-danger">
+                {% for field, errors in form.errors.items %}
+                    {% for error in errors %}
+                        {{ field|default:"form" }}: {{ error }}<br>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="id_aircraft" class="form-label">Воздушное судно</label>
+                    {{ form.aircraft }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="id_status" class="form-label">Статус</label>
+                    {{ form.status }}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="id_departure_airport" class="form-label">Аэропорт вылета</label>
+                    {{ form.departure_airport }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="id_arrival_airport" class="form-label">Аэропорт назначения</label>
+                    {{ form.arrival_airport }}
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="id_departure_time" class="form-label">Время вылета</label>
+                    {{ form.departure_time }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="id_arrival_time" class="form-label">Время прибытия</label>
+                    {{ form.arrival_time }}
+                </div>
+            </div>
+
+            <div class="mb-3">
+                <label for="id_base_price" class="form-label">Базовая цена</label>
+                {{ form.base_price }}
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">
+                    {% if form.instance.pk %}Сохранить{% else %}Создать{% endif %}
+                </button>
+                <a href="{% url 'flight_management' %}" class="btn btn-secondary">Отмена</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Подсказки</h5>
+                <ul class="small">
+                    <li>Убедитесь, что вылет и прибытие логически согласованы</li>
+                    <li>Проверьте доступность воздушного судна на указанные даты</li>
+                    <li>Установите адекватную цену на билеты</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

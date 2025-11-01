@@ -3,7 +3,24 @@ from django.views.generic import ListView, CreateView, DetailView
 from django.urls import reverse_lazy
 from .models import Flight, Ticket
 from auth_app.models import CustomUser
-from .forms import TicketForm  
+from .forms import TicketForm
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect
+from django.views import View
+
+
+class TicketCancelView(LoginRequiredMixin, View):
+    def post(self, request, pk):
+        ticket = get_object_or_404(Ticket, pk=pk, user=request.user)
+
+        if ticket.can_be_cancelled:
+            ticket.cancel()
+            messages.success(request, f'Билет на рейс {ticket.flight} успешно отменен.')
+        else:
+            messages.error(request, 'Невозможно отменить этот билет.')
+
+        return redirect('tickets:profile')
+
 
 class FlightListView(ListView):
     model = Flight
@@ -36,7 +53,7 @@ class TicketPurchaseView(LoginRequiredMixin, CreateView):
         kwargs = super().get_form_kwargs()
         kwargs['flight'] = self.flight
         return kwargs
-    
+
     def form_valid(self, form):
         form.instance.user = self.request.user
         form.instance.flight = self.flight
