@@ -1,7 +1,7 @@
 from django.db import models
 from django.core.exceptions import ValidationError
-from plane_mng.models import Aircraft, Airport
 from django.conf import settings
+
 
 class Flight(models.Model):
     FLIGHT_STATUS = [
@@ -10,24 +10,19 @@ class Flight(models.Model):
         ('arrived', 'Прибыл'),
         ('canceled', 'Отменен'),
     ]
-    
-    aircraft = models.ForeignKey(
-        Aircraft,
-        on_delete=models.PROTECT,
-        related_name='flights',
-        verbose_name='Воздушное судно'
+
+    # Заменяем ForeignKey на CharField для хранения ключей из другой БД
+    aircraft_id = models.CharField(
+        max_length=10,
+        verbose_name='Регистрационный номер ВС'
     )
-    departure_airport = models.ForeignKey(
-        Airport,
-        on_delete=models.PROTECT,
-        related_name='departures',
-        verbose_name='Аэропорт вылета'
+    departure_airport_id = models.CharField(
+        max_length=5,
+        verbose_name='Код аэропорта вылета'
     )
-    arrival_airport = models.ForeignKey(
-        Airport,
-        on_delete=models.PROTECT,
-        related_name='arrivals',
-        verbose_name='Аэропорт назначения'
+    arrival_airport_id = models.CharField(
+        max_length=5,
+        verbose_name='Код аэропорта назначения'
     )
     departure_time = models.DateTimeField(verbose_name='Время вылета')
     arrival_time = models.DateTimeField(verbose_name='Время прибытия')
@@ -53,31 +48,87 @@ class Flight(models.Model):
                 name='departure_before_arrival'
             ),
             models.UniqueConstraint(
-                fields=['aircraft', 'departure_time'],
+                fields=['aircraft_id', 'departure_time'],
                 name='unique_aircraft_departure'
             )
         ]
 
     def __str__(self):
-        return f"{self.departure_airport} -> {self.arrival_airport} [{self.departure_time:%Y-%m-%d %H:%M}]"
+        return f"{self.departure_airport_id} -> {self.arrival_airport_id} [{self.departure_time:%Y-%m-%d %H:%M}]"
+
+    @property
+    def aircraft(self):
+        """Получить объект Aircraft из другой БД"""
+        from plane_mng.models import Aircraft
+        try:
+            return Aircraft.objects.using('planes_db').get(
+                registration_number=self.aircraft_id
+            )
+        except Aircraft.DoesNotExist:
+            return None
+
+    @property
+    def departure_airport(self):
+        """Получить объект Airport вылета из другой БД"""
+        from plane_mng.models import Airport
+        try:
+            return Airport.objects.using('planes_db').get(code=self.departure_airport_id)
+        except Airport.DoesNotExist:
+            return None
+
+    @property
+    def arrival_airport(self):
+        """Получить объект Airport назначения из другой БД"""
+        from plane_mng.models import Airport
+        try:
+            return Airport.objects.using('planes_db').get(code=self.arrival_airport_id)
+        except Airport.DoesNotExist:
+            return None
 
     @property
     def available_seats(self):
-        return self.aircraft.model.passenger_capacity - self.tickets.count()
+        if self.aircraft and self.aircraft.model:
+            return self.aircraft.model.passenger_capacity - self.tickets.count()
+        return 0
 
     def clean(self):
         if self.departure_time >= self.arrival_time:
             raise ValidationError("Время вылета должно быть раньше прибытия!")
-        if self.aircraft.status != 'parked':
+
+        # Проверяем существование связанных объектов в другой БД
+        from plane_mng.models import Aircraft, Airport
+
+        try:
+            aircraft = Aircraft.objects.using('planes_db').get(
+                registration_number=self.aircraft_id
+            )
+        except Aircraft.DoesNotExist:
+            raise ValidationError("Самолет с указанным регистрационным номером не существует!")
+
+        try:
+            departure_airport = Airport.objects.using('planes_db').get(
+                code=self.departure_airport_id
+            )
+        except Airport.DoesNotExist:
+            raise ValidationError("Аэропорт вылета не существует!")
+
+        try:
+            arrival_airport = Airport.objects.using('planes_db').get(
+                code=self.arrival_airport_id
+            )
+        except Airport.DoesNotExist:
+            raise ValidationError("Аэропорт назначения не существует!")
+
+        if aircraft.status != 'parked':
             raise ValidationError("Самолет недоступен для назначения!")
-        
-        if self.aircraft.current_location != self.departure_airport:
+
+        if aircraft.current_location != departure_airport:
             raise ValidationError(
-                f"Самолёт находится в {self.aircraft.current_location}, "
-                f"но рейс начинается в {self.departure_airport}. "
+                f"Самолёт находится в {aircraft.current_location}, "
+                f"но рейс начинается в {departure_airport}. "
                 "Измените аэропорт вылета или переместите самолёт."
             )
-        
+
     def save(self, *args, **kwargs):
         if self.pk:
             original = Flight.objects.get(pk=self.pk)
@@ -89,13 +140,14 @@ class Flight(models.Model):
                 )
         super().save(*args, **kwargs)
 
+
 class Ticket(models.Model):
     TICKET_STATUS = [
         ('booked', 'Забронирован'),
         ('paid', 'Оплачен'),
         ('canceled', 'Отменен'),
     ]
-    
+
     flight = models.ForeignKey(
         Flight,
         on_delete=models.CASCADE,
@@ -131,6 +183,7 @@ class Ticket(models.Model):
 
     def __str__(self):
         return f"Билет #{self.id} - {self.flight}"
+
 
 class CrewAssignment(models.Model):
     flight = models.ForeignKey(

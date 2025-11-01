@@ -20,6 +20,16 @@ class Airport(models.Model):
     def __str__(self):
         return f"{self.city} ({self.code})"
 
+    def get_departure_flights(self):
+        """Получить рейсы вылета из другой БД"""
+        from tickets.models import Flight
+        return Flight.objects.using('default').filter(departure_airport_id=self.code)
+
+    def get_arrival_flights(self):
+        """Получить рейсы прибытия из другой БД"""
+        from tickets.models import Flight
+        return Flight.objects.using('default').filter(arrival_airport_id=self.code)
+
 
 class AircraftModel(models.Model):
     """Модель модели воздушного судна"""
@@ -100,3 +110,8 @@ class Aircraft(models.Model):
 
     def __str__(self):
         return self.registration_number
+
+    def get_flights(self):
+        """Получить рейсы этого ВС из другой БД"""
+        from tickets.models import Flight
+        return Flight.objects.using('default').filter(aircraft_id=self.registration_number)

@@ -10,7 +10,13 @@
     <div class="col-md-4 mb-4">
         <div class="card h-100">
             <div class="card-body">
-                <h5 class="card-title">{{ flight.departure_airport }} → {{ flight.arrival_airport }}</h5>
+                <h5 class="card-title">
+                    {% if flight.departure_details and flight.arrival_details %}
+                        {{ flight.departure_details }} → {{ flight.arrival_details }}
+                    {% else %}
+                        {{ flight.departure_airport_id }} → {{ flight.arrival_airport_id }}
+                    {% endif %}
+                </h5>
                 <p class="card-text">
                     Вылет: {{ flight.departure_time|date:"d M Y H:i" }}<br>
                     Прибытие: {{ flight.arrival_time|date:"d M Y H:i" }}<br>
@@ -18,7 +24,11 @@
                         class="badge bg-{% if flight.status == 'scheduled' %}success{% else %}danger{% endif %}">
                         {{ flight.get_status_display }}
                     </span><br>
-                    Цена: {{ flight.base_price }} руб.
+                    {% if flight.aircraft_details %}
+                    Самолет: {{ flight.aircraft_details.model.name }} ({{ flight.aircraft_details.registration_number }})<br>
+                    {% endif %}
+                    Цена: {{ flight.base_price }} руб.<br>
+                    Доступно мест: {{ flight.available_seats }}
                 </p>
                 <a href="{% url 'tickets:purchase' flight.id %}"
                     class="btn btn-primary {% if flight.status != 'scheduled' %}disabled{% endif %}">
