@@ -1,12 +1,12 @@
-from django.contrib.auth.models import UserManager
+from django.contrib.auth.models import AbstractUser, UserManager
 from django.db import models
-from django.contrib.auth.models import AbstractUser
 
 
 class CustomUserManager(UserManager):
     def create_superuser(self, username, email=None, password=None, **extra_fields):
-        # Устанавливаем роль администратора по умолчанию
         extra_fields.setdefault('role', 'admin')
+        extra_fields.setdefault('is_staff', True)
+        extra_fields.setdefault('is_superuser', True)
         return super().create_superuser(username, email, password, **extra_fields)
 
 
@@ -17,6 +17,7 @@ class CustomUser(AbstractUser):
         ('manager', 'Менеджер'),
         ('admin', 'Администратор'),
     ]
+
     role = models.CharField(
         max_length=10,
         choices=ROLE_CHOICES,
@@ -25,7 +26,6 @@ class CustomUser(AbstractUser):
     )
     phone = models.CharField(max_length=20, blank=True, verbose_name='Телефон')
 
-    # Добавляем кастомный менеджер
     objects = CustomUserManager()
 
     def __str__(self):

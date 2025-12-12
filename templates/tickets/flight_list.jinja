@@ -14,14 +14,12 @@
                 <p class="card-text">
                     Вылет: {{ flight.departure_time|date:"d M Y H:i" }}<br>
                     Прибытие: {{ flight.arrival_time|date:"d M Y H:i" }}<br>
-                    Статус: <span
-                        class="badge bg-{% if flight.status == 'scheduled' %}success{% else %}danger{% endif %}">
-                        {{ flight.get_status_display }}
-                    </span><br>
+                    Самолет: {{ flight.aircraft.model.name }}<br>
+                    Доступно мест: {{ flight.available_seats }}<br>
                     Цена: {{ flight.base_price }} руб.
                 </p>
                 <a href="{% url 'tickets:purchase' flight.id %}"
-                    class="btn btn-primary {% if flight.status != 'scheduled' %}disabled{% endif %}">
+                    class="btn btn-primary {% if flight.available_seats == 0 or flight.status != 'scheduled' %}disabled{% endif %}">
                     Купить билет
                 </a>
             </div>

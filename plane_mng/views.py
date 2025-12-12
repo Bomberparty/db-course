@@ -18,7 +18,6 @@ class FlightCreateView(LoginRequiredMixin, ManagerRequiredMixin, CreateView):
     success_url = reverse_lazy('flight_management')
 
     def form_valid(self, form):
-        # Можно добавить дополнительную логику при создании рейса
         return super().form_valid(form)
 
 
@@ -122,7 +121,7 @@ class AssignCrewView(LoginRequiredMixin, ManagerRequiredMixin, CreateView):
     model = CrewAssignment
     form_class = CrewAssignmentForm
     template_name = 'plane_mng/assign_crew.jinja'
-    success_url = reverse_lazy('planes:flight_management')
+    success_url = reverse_lazy('flight_management')
 
     def get_initial(self):
         initial = super().get_initial()

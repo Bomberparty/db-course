@@ -40,10 +40,6 @@
                     <div>
                         <h5 class="card-title">Рейс {{ ticket.flight }}</h5>
                         <p class="card-text">
-                            <strong>Статус:</strong>
-                            <span class="badge bg-{% if ticket.status == 'confirmed' %}success{% elif ticket.status == 'booked' %}warning{% elif ticket.status == 'cancelled' %}danger{% else %}info{% endif %}">
-                                {{ ticket.get_status_display }}
-                            </span><br>
                             <strong>Место:</strong> {{ ticket.seat_number }}<br>
                             <strong>Вылет:</strong> {{ ticket.flight.departure_time|date:"d M Y H:i" }}<br>
                             <strong>Прибытие:</strong> {{ ticket.flight.arrival_time|date:"d M Y H:i" }}<br>
@@ -51,7 +47,6 @@
                         </p>
                     </div>
                     <div class="text-end">
-                        {% if ticket.can_be_cancelled %}
                         <form method="post" action="{% url 'tickets:ticket_cancel' ticket.pk %}" class="d-inline">
                             {% csrf_token %}
                             <button type="submit" class="btn btn-outline-danger btn-sm"
@@ -59,7 +54,6 @@
                                 Отменить
                             </button>
                         </form>
-                        {% endif %}
                     </div>
                 </div>
             </div>
